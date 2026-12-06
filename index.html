@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Michał Wiewiórski – trener medyczny i motoryczny dla graczy padla</title>
+<meta name="description" content="Trener medyczny i przygotowania siłowo-motorycznego. Były zawodnik Śląska Wrocław, właściciel siłowni Projekt Fabryczna i gabinetu fizjoterapii W-Medica. Pomagam graczom padla pozbyć się bólu i unikać kontuzji.">
+<meta property="og:title" content="Michał Wiewiórski – padel mocniej i bez bólu">
+<meta property="og:description" content="Konsultacje online i plany treningowe dla graczy padla.">
+<meta property="og:image" content="foto1_kort.jpg">
+<meta name="theme-color" content="#0A1630">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{
+  --navy:#0A1630; --navy-2:#13254D; --blue:#1D5BF5; --blue-hi:#7FA8FF;
+  --light:#F2F5FB; --ink:#0A1630; --muted:#4A5672; --line:#DCE3F0; --white:#FFFFFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+a{color:inherit}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.dark .eyebrow{color:var(--blue-hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:14px 24px;border-radius:999px;font-weight:600;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.3);background:transparent}
+.btn-outline{color:var(--ink);border:1.5px solid var(--ink);background:transparent}
+.chip{border:1px solid rgba(255,255,255,.25);color:#E3E9F7;font-size:13px;padding:6px 12px;border-radius:999px}
+.section{padding:64px 0}
+.dark{background:var(--navy);color:#fff}
+.lead{font-size:16px;line-height:1.7}
+.dark .muted{color:#B8C3DD}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:16px}
+.card{background:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.dark .card{background:var(--navy-2)}
+.card b{font-family:'Space Grotesk',sans-serif;font-size:19px}
+.card span{font-size:15px;line-height:1.6}
+
+/* header */
+header{background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;gap:12px;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:.04em;text-decoration:none}
+.logo span{color:var(--blue-hi)}
+nav{display:flex;gap:18px;align-items:center;font-size:15px}
+nav a{text-decoration:none;padding:10px 0}
+@media (max-width:720px){.nav-link{display:none}}
+
+/* carousel */
+.carousel{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-radius:18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center;border-radius:18px;display:block}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;transition:width .2s}
+.dots button.on{background:#fff;width:22px}
+.arrow{position:absolute;top:50%;transform:translateY(-70%);width:40px;height:40px;border-radius:999px;border:0;background:rgba(10,22,48,.6);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arrow.prev{left:10px}.arrow.next{right:10px}
+@media (max-width:720px){.arrow{display:none}}
+
+/* stats */
+.stats{background:var(--blue);color:#fff}
+.stats .grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:22px 20px}
+.stats b{font-family:'Space Grotesk',sans-serif;font-size:26px;display:block}
+.stats span{font-size:14px;opacity:.92}
+
+/* youtube */
+.yt{background:var(--navy-2);border-radius:18px;padding:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+
+/* floating CTA + sheet */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;box-shadow:0 10px 30px rgba(10,22,48,.35)}
+.sheet-bg{position:fixed;inset:0;background:rgba(10,22,48,.55);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-radius:22px 22px 0 0;max-height:92vh;overflow:auto;transform:translateY(105%);transition:transform .28s ease;padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
+@media (min-width:760px){.sheet{left:auto;right:24px;bottom:24px;width:440px;border-radius:22px;max-height:calc(100vh - 48px)}}
+body.open .sheet{transform:translateY(0)}
+body.open .sheet-bg{opacity:1;pointer-events:auto}
+body.open .fab{display:none}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.close{border:0;background:var(--light);width:38px;height:38px;border-radius:999px;font-size:20px;cursor:pointer;flex:0 0 auto}
+form{display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+input,textarea{width:100%;padding:12px 14px;border:1.5px solid #C9D3E6;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:3px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+textarea{resize:vertical}
+footer{background:var(--navy);color:#9FAACB;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{padding-top:22px;padding-bottom:90px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px}
+footer a{text-decoration:none;color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<a class="logo" href="#" style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 150 192" width="22" height="28" aria-hidden="true" style="flex:0 0 auto"><rect x="62" y="130" width="26" height="58" rx="10" fill="#1D5BF5"/>
+<path d="M75 4 C120 4 142 33 142 71 C142 110 113 136 75 136 C37 136 8 110 8 71 C8 33 30 4 75 4Z" fill="#1D5BF5"/><g fill="#0A1630"><circle cx="35.0" cy="63.0" r="6.6"/><circle cx="35.0" cy="79.0" r="6.6"/><circle cx="51.0" cy="63.0" r="6.6"/><circle cx="51.0" cy="79.0" r="6.6"/><circle cx="67.0" cy="31.0" r="6.6"/><circle cx="67.0" cy="47.0" r="6.6"/><circle cx="67.0" cy="63.0" r="6.6"/><circle cx="67.0" cy="79.0" r="6.6"/><circle cx="67.0" cy="95.0" r="6.6"/><circle cx="67.0" cy="111.0" r="6.6"/><circle cx="83.0" cy="31.0" r="6.6"/><circle cx="83.0" cy="47.0" r="6.6"/><circle cx="83.0" cy="63.0" r="6.6"/><circle cx="83.0" cy="79.0" r="6.6"/><circle cx="83.0" cy="95.0" r="6.6"/><circle cx="83.0" cy="111.0" r="6.6"/><circle cx="99.0" cy="63.0" r="6.6"/><circle cx="99.0" cy="79.0" r="6.6"/><circle cx="115.0" cy="63.0" r="6.6"/><circle cx="115.0" cy="79.0" r="6.6"/></g></svg><span style="color:#fff">MICHAŁ <span>WIEWIÓRSKI</span></span></a>
+<nav>
+<a class="nav-link" href="#o-mnie">O mnie</a>
+<a class="nav-link" href="#wspolpraca">Współpraca</a>
+<a class="nav-link" href="#produkty">Produkty</a>
+<a class="nav-link" href="#youtube">YouTube</a>
+<button class="btn btn-blue" style="padding:10px 18px;font-size:15px" data-open>Kontakt</button>
+</nav>
+</div>
+</header>
+
+<section class="dark">
+<div class="wrap" style="padding-top:40px;padding-bottom:52px;display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+<span style="background:var(--blue);color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px">Trener medyczny i przygotowania siłowo-motorycznego</span>
+<h1 style="font-size:clamp(32px,5vw,48px);line-height:1.06">Padel mocniej<br><span style="color:var(--blue-hi)">i bez bólu</span></h1>
+<p class="muted" style="font-size:17px;line-height:1.6;max-width:46ch">Pomagam graczom padla pozbyć się dolegliwości bólowych i unikać kontuzji, żeby grali dłużej i mocniej.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span class="chip">Były zawodowy sportowiec · Śląsk Wrocław</span>
+<span class="chip">Ekstraklasa i liga centralna</span>
+<span class="chip">Właściciel siłowni Projekt Fabryczna</span>
+<span class="chip">Właściciel gabinetu fizjoterapii W-Medica</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<button class="btn btn-blue" data-open>Umów konsultację · 30 min · 100 zł</button>
+<a class="btn btn-ghost" href="#wspolpraca">Miesięczne prowadzenie od 600 zł</a>
+</div>
+</div>
+<div style="flex:1 1 340px;min-width:0" class="carousel" id="karuzela">
+<div class="track">
+<img src="foto1_kort.jpg" alt="Michał Wiewiórski na korcie do padla z rakietą">
+<img src="foto3_wykrok.jpg" alt="Wykrok z hantlami na siłowni Projekt Fabryczna" loading="lazy">
+<img src="foto4_landmine.jpg" alt="Ćwiczenie z landmine na siłowni" loading="lazy">
+<img src="foto5_rakieta.jpg" alt="Michał Wiewiórski z rakietą do padla" loading="lazy">
+<img src="foto6_silownia.jpg" alt="Michał Wiewiórski na siłowni Projekt Fabryczna" loading="lazy">
+<img src="handball.jpg" alt="Michał Wiewiórski w barwach Śląska Wrocław" style="object-position:top" loading="lazy">
+</div>
+<button class="arrow prev" aria-label="Poprzednie zdjęcie">‹</button>
+<button class="arrow next" aria-label="Następne zdjęcie">›</button>
+<div class="dots"></div>
+</div>
+</div>
+</section>
+
+<section class="stats">
+<div class="wrap grid">
+<div><b>16 lat</b><span>w piłce ręcznej</span></div>
+<div><b>7 lat</b><span>jako trener</span></div>
+<div><b>Setki</b><span>podopiecznych</span></div>
+<div><b>Ekstraklasa</b><span>Śląsk Wrocław</span></div>
+</div>
+</section>
+
+<section id="o-mnie" class="section" style="background:#fff">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:36px;align-items:center">
+<div style="flex:1 1 460px;min-width:0;max-width:780px;display:flex;flex-direction:column;gap:14px">
+<p class="eyebrow">O mnie</p>
+<h2 style="font-size:32px;line-height:1.15">Od parkietu w Śląsku do kortu</h2>
+<p class="lead">Piłkę ręczną zacząłem trenować w wieku 8 lat. Jako nastolatek grałem już półzawodowo, potem zawodowo w Śląsku Wrocław, zarówno w Ekstraklasie, jak i w lidze centralnej.</p>
+<p class="lead">Od 7 lat jestem trenerem. Miałem przyjemność współpracować z najlepszymi trenerami w Polsce i w Europie, specjalizującymi się w treningu motorycznym. Jako pasjonat zdrowia skupiam się jednak przede wszystkim na leczeniu dolegliwości bólowych i zapobieganiu kontuzjom.</p>
+<p class="lead">Jestem właścicielem siłowni Projekt Fabryczna i gabinetu fizjoterapii W-Medica, więc trening, diagnostykę i fizjoterapię mam w jednym miejscu. Przeszły przeze mnie setki osób: od młodzieży, przez dorosłych i seniorów, po sportowców. W gabinecie ludzie są diagnozowani i leczeni, a ja uczę ich, jak się ruszać, żeby ból nie wracał.</p>
+</div>
+</div>
+</section>
+
+<section class="section" style="background:var(--light)">
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:680px">
+<p class="eyebrow">Dlaczego padel</p>
+<h2 style="font-size:32px;line-height:1.15">Żaden sport poza handballem nie wciągnął mnie tak jak padel</h2>
+</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+<div class="card"><b>Cierpliwość</b><span class="muted">Budujesz akcję, czekasz na swój moment i decydujesz, czy zaryzykować, czy grać dalej konsekwentnie.</span></div>
+<div class="card"><b>Rywalizacja</b><span class="muted">Każdy punkt to walka, tak jak na parkiecie.</span></div>
+<div class="card"><b>Znajomy ruch</b><span class="muted">Forhend i uderzenia nad głową znam z handballu. Bekhendu uczę się od zera.</span></div>
+</div>
+</div>
+</section>
+
+<section id="wspolpraca" class="section dark">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:680px">
+<p class="eyebrow">Współpraca online</p>
+<h2 style="font-size:32px;line-height:1.15">Plan dopasowany do Twojej historii kontuzji</h2>
+<p class="lead muted">Nie ogólny plan z internetu, tylko program ułożony pod Ciebie, Twoje dolegliwości i to, jak grasz.</p>
+</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+<div class="card"><b>Plan treningowy</b><span class="muted">Siła, plyometria i moc pod padla.</span></div>
+<div class="card"><b>Mobility i stretching</b><span class="muted">Zakres ruchu tam, gdzie go brakuje.</span></div>
+<div class="card"><b>Regeneracja</b><span class="muted">Grasz tyle, ile się zregenerujesz.</span></div>
+<div class="card"><b>Konsultacja i kontakt</b><span class="muted">Rozmowa online i kontakt mailowy w trakcie planu.</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<h3 style="font-size:22px">Jak to wygląda</h3>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+<div style="display:flex;gap:14px;align-items:flex-start"><span style="flex:0 0 auto;width:36px;height:36px;border-radius:999px;background:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center">1</span><span class="muted" style="font-size:15px;line-height:1.55">Wypełniasz krótki formularz: jak często grasz i jaki masz cel.</span></div>
+<div style="display:flex;gap:14px;align-items:flex-start"><span style="flex:0 0 auto;width:36px;height:36px;border-radius:999px;background:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center">2</span><span class="muted" style="font-size:15px;line-height:1.55">Konsultacja online (30 min, 100 zł): Twoja historia kontuzji i to, jak się ruszasz.</span></div>
+<div style="display:flex;gap:14px;align-items:flex-start"><span style="flex:0 0 auto;width:36px;height:36px;border-radius:999px;background:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center">3</span><span class="muted" style="font-size:15px;line-height:1.55">Jeśli działamy dalej, zaczynamy miesięczne prowadzenie od 600 zł (100 zł z konsultacji wliczam w cenę): plan na miesiąc z najważniejszymi dla Ciebie ćwiczeniami i stały kontakt mailowy.</span></div>
+</div>
+</div>
+<div><button class="btn btn-blue" data-open>Wypełnij formularz</button></div>
+</div>
+</section>
+
+<section id="produkty" class="section" style="background:#fff">
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:680px">
+<p class="eyebrow">Programy</p>
+<h2 style="font-size:32px;line-height:1.15">Wkrótce w sprzedaży</h2>
+<p class="lead muted">Gotowe programy dla padlistów, które zrobisz sam. Napisz, jeśli chcesz dostać info jako pierwszy.</p>
+</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<div class="card" style="border:1.5px solid var(--line)"><b>Prewencja urazów kostki</b><span class="muted">Stabilność i siła stawu skokowego pod zmiany kierunku.</span><span style="align-self:flex-start;background:var(--light);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px">Wkrótce</span></div>
+<div class="card" style="border:1.5px solid var(--line)"><b>Prewencja urazów kolana</b><span class="muted">Hamowanie, lądowanie i wykrok bez przeciążeń.</span><span style="align-self:flex-start;background:var(--light);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px">Wkrótce</span></div>
+<div class="card" style="border:1.5px solid var(--line)"><b>Mobilność biodra</b><span class="muted">Zakres ruchu do niskich piłek i rotacji.</span><span style="align-self:flex-start;background:var(--light);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px">Wkrótce</span></div>
+<div class="card" style="border:1.5px solid var(--line)"><b>Prewencja urazów łokcia</b><span class="muted">Przedramię i nadgarstek gotowe na setki uderzeń.</span><span style="align-self:flex-start;background:var(--light);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px">Wkrótce</span></div>
+<div class="card" style="border:1.5px solid var(--line)"><b>Prewencja urazów barku</b><span class="muted">Siła i kontrola pod smash, bandeję i wiborę.</span><span style="align-self:flex-start;background:var(--light);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px">Wkrótce</span></div>
+</div>
+</div>
+</section>
+
+<section id="youtube" class="section dark">
+<div class="wrap">
+<div class="yt">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:560px">
+<p class="eyebrow">Za darmo na YouTube</p>
+<h2 style="font-size:28px;line-height:1.15">Kanał Michał Wiewiórski</h2>
+<p class="muted lead">Padel i zdrowie: ćwiczenia na mobilność, siłę i ból, które zrobisz sam w domu albo na siłowni.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn btn-blue" href="https://www.youtube.com/@pakietzdrowie" target="_blank" rel="noopener">Oglądaj na YouTube</a>
+<a class="btn btn-ghost" href="https://www.instagram.com/wiewiorsk1/" target="_blank" rel="noopener">Instagram @wiewiorsk1</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="biznesy" class="section" style="background:var(--light)">
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:680px">
+<p class="eyebrow">Co tworzę</p>
+<h2 style="font-size:32px;line-height:1.15">Moje miejsca we Wrocławiu</h2>
+<p class="lead muted">Trening, diagnostyka i fizjoterapia pod jednym okiem. Jeśli jesteś z Wrocławia, możesz trenować i leczyć się u nas na miejscu.</p>
+</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card" style="padding:0;overflow:hidden;border:1.5px solid var(--line)">
+<div style="background:#fff;border-bottom:4px solid #6DC04D;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start"><img src="logo_wmedica.png" alt="Logo W-Medica" style="height:86px;width:auto;display:block"><span style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#E8363F;font-weight:700">Gabinet fizjoterapii</span></div>
+<div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px"><span class="muted">Zespół fizjoterapeutów: diagnostyka, leczenie bólu i powrót do sportu po urazach. Tu ludzie są diagnozowani i leczeni, a ja uczę ich, jak się ruszać, żeby ból nie wracał.</span><span style="font-size:14px;font-weight:600">ul. Budziszyńska 65/1, 54-436 Wrocław</span><a class="btn" style="background:#3F9A2E;color:#fff;align-self:flex-start;padding:12px 20px;font-size:15px" href="https://www.wmedica.wroclaw.pl" target="_blank" rel="noopener">Odwiedź stronę W-Medica</a></div>
+</div>
+<div class="card" style="padding:0;overflow:hidden;border:1.5px solid var(--line)">
+<div style="background:#000;border-bottom:4px solid #49668B;padding:20px 24px;display:flex;gap:18px;align-items:center"><img src="logo_projektfabryczna.png" alt="Logo Projekt Fabryczna" style="height:100px;width:auto;display:block"><span style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#9DB4D3;font-weight:700">Siłownia i klub treningowy</span></div>
+<div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px"><span class="muted">Trening siłowy i personalny, CrossFit, HYROX, kalistenika, podnoszenie ciężarów i zajęcia grupowe.</span><span style="font-size:14px;font-weight:600">ul. Strzegomska 141, Wrocław</span><a class="btn" style="background:#49668B;color:#fff;align-self:flex-start;padding:12px 20px;font-size:15px" href="https://projektfabryczna.pl" target="_blank" rel="noopener">Odwiedź projektfabryczna.pl</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="kontakt" class="section" style="background:var(--blue);color:#fff">
+<div class="wrap" style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;max-width:760px">
+<h2 style="font-size:clamp(26px,4vw,38px);line-height:1.15">Zdiagnozujmy Twój problem na konsultacji online</h2>
+<p class="lead">Konsultacja trwa 30 minut i kosztuje 100 zł. Wypełnij krótki formularz, a odezwę się w ciągu 24 godzin. Jeśli po rozmowie zdecydujesz się na współpracę, te 100 zł wliczam w cenę miesięcznego prowadzenia (od 600 zł).</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<button class="btn" style="background:#fff;color:var(--ink)" data-open>Wypełnij formularz</button>
+<a class="btn btn-ghost" style="border-color:rgba(255,255,255,.6)" href="mailto:wiewiorski.padel@gmail.com">wiewiorski.padel@gmail.com</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Michał Wiewiórski · Projekt Fabryczna · W-Medica · Wrocław</span>
+<span style="display:flex;gap:16px"><a href="https://www.instagram.com/wiewiorsk1/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@pakietzdrowie" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@wiewro71" target="_blank" rel="noopener">TikTok</a></span>
+</div>
+</footer>
+
+<!-- zawsze widoczny przycisk kontaktu -->
+<button class="btn btn-blue fab" data-open>✉ Umów konsultację</button>
+
+<div class="sheet-bg" data-close></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+<div class="sheet-head">
+<div style="display:flex;flex-direction:column;gap:4px">
+<h3 id="sheet-title" style="font-size:22px">Umów konsultację</h3>
+<p class="muted" style="font-size:14px">30 min online · 100 zł · odpowiadam w ciągu 24 h</p>
+</div>
+<button class="close" data-close aria-label="Zamknij">×</button>
+</div>
+<form method="POST" action="https://formsubmit.co/wiewiorski.padel@gmail.com">
+<input type="hidden" name="_subject" value="Nowe zgłoszenie na konsultację – wiewiorskipadel">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://wiewiorskipadel.pl/dziekuje.html">
+<input type="hidden" name="_captcha" value="false">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label>1. Imię i wiek<input name="imie_wiek" type="text" required placeholder="np. Tomek, 38"></label>
+<label>2. Twoja historia sportowa<textarea name="historia_sportowa" rows="3" required placeholder="jakie sporty, jak długo, amatorsko czy zawodowo"></textarea></label>
+<label>3. Jak często grasz w padla i trenujesz poza kortem?<input name="czestotliwosc" type="text" required placeholder="np. padel 3x, siłownia 1x w tygodniu"></label>
+<label>4. Co chcesz osiągnąć dzięki współpracy?<textarea name="cel" rows="3" required placeholder="np. grać bez bólu barku, mocniejszy smash"></textarea></label>
+<label>5. Twój mail lub telefon<input name="kontakt" type="text" required></label>
+<label>6. Kiedy pasuje Ci rozmowa?<input name="termin" type="text" required placeholder="dni, godziny"></label>
+<p class="muted" style="font-size:12.5px;line-height:1.5">Twoje dane wykorzystam tylko do kontaktu z Tobą w sprawie współpracy.</p>
+<button type="submit" class="btn btn-blue" style="align-self:stretch">Wyślij</button>
+</form>
+</div>
+
+<script>
+// formularz w wysuwanym panelu
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();document.body.classList.add('open');}));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>document.body.classList.remove('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open');});
+// karuzela zdjęć
+(function(){
+  const c=document.getElementById('karuzela'), t=c.querySelector('.track'), imgs=[...t.querySelectorAll('img')], d=c.querySelector('.dots');
+  imgs.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Zdjęcie '+(i+1));b.onclick=()=>go(i);d.appendChild(b);});
+  const dots=[...d.children];
+  function cur(){return Math.round(t.scrollLeft/(t.clientWidth+10));}
+  function go(i){i=(i+imgs.length)%imgs.length;t.scrollTo({left:i*(t.clientWidth+10),behavior:'smooth'});}
+  function mark(){const i=cur();dots.forEach((b,j)=>b.classList.toggle('on',j===i));}
+  t.addEventListener('scroll',()=>requestAnimationFrame(mark));
+  c.querySelector('.prev').onclick=()=>go(cur()-1);
+  c.querySelector('.next').onclick=()=>go(cur()+1);
+  mark();
+})();
+</script>
+</body>
+</html>
